@@ -30,7 +30,7 @@ const partners = [
   { name: 'Vista Informática', logo: 'https://www.vistainformatica.com.br/img/logo-vista-informatica.webp' },
   { name: 'Mireva Design & Sistemas', logo: 'mireva' }
 ];
-if (document.querySelector('#timeline')) document.querySelector('#timeline').innerHTML = timeline.map(item => `<article class="timeline-event"><span class="timeline-year">${item.year}</span><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-card"><span>MEMÓRIA DO CLUBE</span><h3>${item.title}</h3><p>${item.text}</p><a href="${item.article ? `artigo.html?id=${item.article}` : item.url}" ${item.article ? '' : 'target="_blank" rel="noopener noreferrer"'}>${item.article ? 'LER ARTIGO' : 'CONSULTAR FONTE'} ↗</a></div></article>`).join('');
+if (document.querySelector('#timeline')) document.querySelector('#timeline').innerHTML = timeline.map(item => `<article class="timeline-event"><span class="timeline-year">${item.year}</span><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-card"><span>MEMÓRIA DO CLUBE</span><h3>${item.title}</h3><p>${item.text}</p><a href="${item.article ? `artigo-${item.article}.html` : item.url}" ${item.article ? '' : 'target="_blank" rel="noopener noreferrer"'}>${item.article ? 'LER ARTIGO' : 'CONSULTAR FONTE'} ↗</a></div></article>`).join('');
 if (document.querySelector('#news-list')) document.querySelector('#news-list').innerHTML = news.map(item => `<a href="${item.url}" target="_blank" rel="noopener noreferrer"><time>${item.date}</time><span>${item.category}</span><h3>${item.title}</h3><b aria-hidden="true">↗</b></a>`).join('');
 if (document.querySelector('#partner-grid')) document.querySelector('#partner-grid').innerHTML = partners.map(partner => `<div class="partner-grid-item">${partner.logo ? `<img src="${partner.logo.startsWith('https://') ? partner.logo : partner.logo === 'mireva' ? 'assets/parceiros/mireva.png' : `assets/parceiros/${partner.logo}-recriado.png`}" alt="" loading="lazy">` : ''}<span>${partner.name}</span></div>`).join('');
 const toggle = document.querySelector('.menu-toggle');
@@ -156,7 +156,7 @@ const articleExtras = {
 };
 articles.forEach(article => Object.assign(article, articleExtras[article.slug] || {}));
 const articlesList = document.querySelector('#articles-list');
-if (articlesList) articlesList.innerHTML = articles.map(item => `<a class="article-row${item.image ? ' has-image' : ''}" href="artigo.html?id=${item.slug}">${item.image ? `<img class="article-card-image" src="${item.image}" alt="" loading="lazy">` : ''}<span class="article-row-date">${item.date}</span><span class="article-row-category">${item.category}</span><div><h3>${item.title}</h3><p>${item.intro}</p></div><span class="article-row-arrow" aria-hidden="true">↗</span></a>`).join('');
+if (articlesList) articlesList.innerHTML = articles.map(item => `<a class="article-row${item.image ? ' has-image' : ''}" href="artigo-${item.slug}.html">${item.image ? `<img class="article-card-image" src="${item.image}" alt="" loading="lazy">` : ''}<span class="article-row-date">${item.date}</span><span class="article-row-category">${item.category}</span><div><h3>${item.title}</h3><p>${item.intro}</p></div><span class="article-row-arrow" aria-hidden="true">↗</span></a>`).join('');
 const articleDetail = document.querySelector('#article-detail');
 if (articleDetail) {
   const article = articles.find(item => item.slug === new URLSearchParams(location.search).get('id'));
@@ -168,7 +168,7 @@ if (articleDetail) {
   }
 }
 const articleSlugs = ['campo-revitalizado-2026','livro-varzea-2025','vistoria-campo-2025','titulo-50tao-2024'];
-document.querySelectorAll('#news-list a').forEach((link, index) => { if (articleSlugs[index]) { link.href = `artigo.html?id=${articleSlugs[index]}`; link.removeAttribute('target'); link.removeAttribute('rel'); } });
+document.querySelectorAll('#news-list a').forEach((link, index) => { if (articleSlugs[index]) { link.href = `artigo-${articleSlugs[index]}.html`; link.removeAttribute('target'); link.removeAttribute('rel'); } });
 
 // Entradas acontecem uma vez, sem interferir no deslocamento da linha do tempo.
 const revealMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
