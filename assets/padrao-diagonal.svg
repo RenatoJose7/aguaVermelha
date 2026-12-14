@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+  <g fill="#B51629" opacity=".42">
+    <path d="M-160 480 335 -40h190L30 480z"/>
+    <path d="M78 650 735 -40h114L191 650z"/>
+    <path d="M776 650 1430 -40h210L986 650z"/>
+  </g>
+  <g fill="none" stroke="#F4F2F0" stroke-opacity=".08" stroke-width="3">
+    <path d="M-120 600 480 -40M-70 640 530 0M835 660 1495 -40"/>
+  </g>
+</svg>
